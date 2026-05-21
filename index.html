@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Naomi Bastidas - Ingeniería Comercial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* PALETA DE COLORES: Negro absoluto, fondo de tarjetas gris muy oscuro, acentos rosa viejo y vino */
+        :root {
+            --bg-black: #000000;
+            --bg-card: #0a0a0a;
+            --rose-pink: #d4a5b8; /* Rosa Viejo */
+            --rose-glow: rgba(212, 165, 184, 0.12);
+            --burgundy: #4a131e;
+            --text-white: #ffffff;
+            --text-grey: #b0b0b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Urbanist', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* MENÚ DE NAVEGACIÓN REFINADO */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 8%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: var(--text-white);
+        }
+
+        nav .logo span {
+            color: var(--rose-pink);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--rose-pink);
+        }
+
+        /* ESTRUCTURA GENERAL DE LAS SECCIONES */
+        section {
+            padding: 140px 10% 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--rose-pink);
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 400;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--rose-pink);
+        }
+
+        /* EFECTO DE LUCES DE FONDO (GLOWS) */
+        .glow-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--rose-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 1. SECCIÓN INICIO CON IMAGEN DE FONDO */
+        #inicio {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1280&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            align-items: flex-start;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background-color: var(--burgundy);
+            color: var(--rose-pink);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212, 165, 184, 0.2);
+        }
+
+        #inicio h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 90px;
+            line-height: 1.05;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #inicio h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--rose-pink);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-white);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            border-left: 2px solid var(--rose-pink);
+            padding-left: 15px;
+        }
+
+        /* DISEÑO DE TEXTO EDITORIAL REFINADO */
+        .editorial-text {
+            font-size: 20px;
+            color: var(--text-grey);
+            max-width: 850px;
+            text-align: justify;
+            z-index: 1;
+        }
+
+        .editorial-text span.highlight {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        /* CARDS ELEGANTES PARA LA CARRERA */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+            z-index: 1;
+        }
+
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 40px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .info-card:hover {
+            border-color: var(--rose-pink);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .info-card i {
+            font-size: 30px;
+            color: var(--rose-pink);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 400;
+            color: var(--text-white);
+        }
+
+        .info-card p {
+            font-size: 17px;
+            color: var(--text-grey);
+        }
+
+        /* PENSUM: LÍNEA DE TIEMPO VERTICAL */
+        .timeline-container {
+            position: relative;
+            max-width: 850px;
+            margin-top: 40px;
+            padding-left: 50px;
+            z-index: 1;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--rose-pink), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -41px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bg-black);
+            border: 3px solid var(--rose-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--rose-pink);
+            z-index: 2;
+        }
+
+        .timeline-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 30px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--rose-pink);
+            transform: translateX(8px);
+        }
+
+        .timeline-card h3 {
+            font-size: 22px;
+            color: var(--text-white);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-card ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .timeline-card li {
+            font-size: 17px;
+            color: var(--text-grey);
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-card li i {
+            color: var(--rose-pink);
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        /* BOTÓN ESTILO INTEC */
+        .btn-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 35px;
+            background: transparent;
+            color: var(--rose-pink);
+            border: 1px solid var(--rose-pink);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .btn-link:hover {
+            background-color: var(--rose-pink);
+            color: var(--bg-black);
+            box-shadow: 0 0 25px var(--rose-glow);
+        }
+
+        /* 6. SECCIÓN VISIÓN FUTURA */
+        #vision {
+            background: linear-gradient(180deg, var(--bg-black) 0%, #0d0507 100%);
+            text-align: center;
+            align-items: center;
+        }
+
+        .vision-wrapper {
+            max-width: 850px;
+            z-index: 1;
+        }
+
+        .quote-block {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            line-height: 1.4;
+            color: var(--text-white);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .quote-block span {
+            color: var(--rose-pink);
+        }
+
+        footer {
+            margin-top: 100px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* RESPONSIVO PARA SMARTPHONES */
+        @media (max-width: 768px) {
+            #inicio h1 { font-size: 55px; }
+            .section-title { font-size: 36px; }
+            .editorial-text { font-size: 17px; }
+            .quote-block { font-size: 24px; }
+            section { padding: 100px 6% 60px 6%; }
+            .timeline-container { padding-left: 35px; }
+            .timeline-dot { left: -26px; }
+            .timeline-line { left: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NB<span>.</span></div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#carrera">Carrera</a></li>
+            <li><a href="#universidad">Universidad</a></li>
+            <li><a href="#pensum">Plan de Estudio</a></li>
+            <li><a href="#vision">Visión</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio">
+        <div class="hero-container">
+            <div class="hero-badge">Portafolio Académico</div>
+            <h1>NAOMI<br><span>BASTIDAS</span></h1>
+            <div class="hero-subtitle">Licenciatura en Ingeniería Comercial</div>
+        </div>
+    </section>
+
+    <section id="sobre-mi">
+        <div class="glow-bg" style="top: 10%; right: 5%;"></div>
+        <h2 class="section-title">Sobre Mí</h2>
+        <div class="editorial-text">
+            <p>Soy Naomi Bastidas, actualmente en la etapa final del bachillerato. A lo largo de mis experiencias y aprendizajes he descubierto mi interés por la <span class="highlight">creatividad, la iniciativa</span> y el desarrollo de ideas propias.</p>
+            <br>
+            <p>Me motiva la posibilidad de transformar ideas en proyectos reales y aportar orientación a quienes buscan estructurar sus propuestas. Considero importante la <span class="highlight">innovación constante</span>, ya que en un entorno cambiante cada proyecto necesita dirección, claridad y una correcta ejecución.</p>
+        </div>
+    </section>
+
+    <section id="carrera">
+        <div class="glow-bg" style="bottom: 10%; left: 5%;"></div>
+        <h2 class="section-title">La carrera</h2>
+        <div class="editorial-text" style="margin-bottom: 20px;">
+            <p style="font-family: 'Playfair Display', serif; font-size: 26px; color: var(--rose-pink); font-style: italic;">Licenciatura en Ingeniería Comercial</p>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="info-card">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Estructura de Ideas</h3>
+                <p>He elegido la Licenciatura en Ingeniería Comercial porque me interesa comprender cómo se estructuran y desarrollan las ideas dentro de un entorno organizacional. Me atrae la posibilidad de participar en la construcción y guía de proyectos, ayudando a que las ideas no se queden solo en conceptos, sino que puedan convertirse en resultados concretos y sostenibles.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-briefcase"></i>
+                <h3>Versatilidad y Oportunidades</h3>
+                <p>Esta carrera ofrece amplias oportunidades por su versatilidad dentro del mundo de los negocios, permitiendo desenvolverse tanto en empresas privadas como en el desarrollo de proyectos propios.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Desarrollo Económico</h3>
+                <p>Además, tiene un papel fundamental en el desarrollo económico, ya que las empresas dependen de una buena gestión para crecer, mantenerse competitivas y adaptarse a los cambios del mercado.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="universidad">
+        <div class="glow-bg" style="top: 20%; right: 10%;"></div>
+        <h2 class="section-title">Universidad</h2>
+        <div class="editorial-text">
+            <p>Mi elección académica está dirigida al <span class="highlight">Instituto Tecnológico de Santo Domingo (INTEC)</span>, debido a su enfoque en la excelencia académica y la formación de profesionales con visión analítica e innovadora. Me interesa formar parte de una institución que impulse el pensamiento crítico y el desarrollo de habilidades aplicadas al mundo empresarial.</p>
+        </div>
+    </section>
+
+    <section id="pensum">
+        <h2 class="section-title">Plan de Estudio</h2>
+        
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <h3>Área de Formación de Negocios y Economía</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Análisis Cuantitativo</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Fundamentos de Administración</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Microeconomía Aplicada</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Estructuras Organizacionales</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <h3>Área de Estrategia, Gestión y Proyectos</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Dirección Estratégica</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Finanzas Corporativas</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Modelos de Negocios Sostenibles</li>
+                        <li><i class="fa-solid fa-circle-chevron-right"></i> Optimización de Recursos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <a href="https://www.intec.edu.do/oferta-academica/grado/economia-y-negocios/item/licenciatura-en-ingenieria-comercial#flipbook-6a0e8ec51035a_content/1/" target="_blank" class="btn-link">
+                Ver Pensum Oficial en INTEC <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="vision">
+        <div class="vision-wrapper">
+            <div class="quote-block">
+                "Desarrollarme en el área de la <span>Ingeniería Comercial</span>, aplicando estrategias que contribuyan al crecimiento de empresas y proyectos, con el objetivo de aportar soluciones innovadoras dentro del mundo de los negocios."
+            </div>
+            <div class="editorial-text" style="text-align: center; margin: 0 auto;">
+                <p>Aspiro a impulsar initiatives que permitan a las empresas organizar y fortalecer sus ideas, transformándolas en proyectos sostenibles que generen nuevas oportunidades, promuevan el desarrollo económico y aporten valor al entorno en el que se desarrollan.</p>
+            </div>
+        </div>
+
+        <footer>
+            Naomi Bastidas &copy; 2026 &bull; Portafolio Profesional de Ingeniería Comercial
+        </footer>
+    </section>
+
+</body>
+</html>
